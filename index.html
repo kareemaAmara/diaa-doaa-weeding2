@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4d0c1a" />
+  <title>دعوة زفاف | ضياء &amp; دعاء</title>
+  <meta name="description" content="تتشرف عائلة السيد رياض محمد غزال وعائلة السيد نبيل رأفت قروط بدعوتكم لحضور حفل زفاف ضياء ودعاء." />
+
+  <!-- Google Fonts matching Figma design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@600;700&family=Tajawal:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="state-inv1">
+  <!-- Audio tracks -->
+  <audio id="song1" src="Song%201.mp3" preload="auto"></audio>
+  <audio id="song2" src="Song%202.mp3" preload="auto" loop></audio>
+
+  <!-- Floating Sound Toggle (shown on video & invitation2 screens) -->
+  <button
+    type="button"
+    id="audioToggle"
+    class="audio-toggle"
+    aria-label="كتم أو تشغيل الصوت"
+    aria-pressed="false"
+    hidden
+  >
+    <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+      />
+    </svg>
+    <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"
+      />
+    </svg>
+  </button>
+
+  <!-- ==================== SCREEN 1: invitation1 ==================== -->
+  <section id="invitation1" class="screen screen-inv1 is-active" aria-label="غلاف دعوة الزفاف">
+    <!-- Full-bleed burgundy floral background across all viewports -->
+    <img
+      src="assets/inv1/6a02b7a662ddca0c.png"
+      alt=""
+      class="inv1-bg"
+      aria-hidden="true"
+    />
+    <div class="inv1-bg-overlay" aria-hidden="true"></div>
+
+    <div class="inv1-stage">
+      <div class="inv1-envelope-group">
+        <!-- Cream envelope with dried flowers -->
+        <img
+          src="assets/composed/envelope.png"
+          alt="ظرف دعوة زفاف"
+          class="inv1-envelope"
+          draggable="false"
+        />
+
+        <!-- Calligraphy card title "دعوة زفاف" -->
+        <img
+          src="assets/composed/wedding-title.png"
+          alt="دعوة زفاف"
+          class="inv1-title"
+          draggable="false"
+        />
+
+        <!-- Interactive wax seal button -->
+        <button
+          type="button"
+          id="waxSealBtn"
+          class="inv1-seal-btn"
+          aria-label="اضغط على الختم الشمعي للدخول"
+        >
+          <span class="inv1-seal-ring" aria-hidden="true"></span>
+          <img
+            src="assets/composed/seal.png"
+            alt="ختم شمعي"
+            class="inv1-seal-img"
+            draggable="false"
+          />
+        </button>
+
+        <!-- Prompt text under wax seal (also clickable) -->
+        <button type="button" id="tapPromptBtn" class="inv1-prompt">
+          اضغط للدخول
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: Video Interlude ==================== -->
+  <section id="videoScreen" class="screen screen-video" aria-label="فيديو الدعوة" hidden>
+    <div class="video-stage">
+      <video
+        id="introVideo"
+        class="intro-video"
+        src="video_2026-12-17_15-34-46.mp4"
+        playsinline
+        webkit-playsinline
+        muted
+        preload="auto"
+      ></video>
+
+      <!-- Subtle bottom vignette for button contrast -->
+      <div class="video-vignette" aria-hidden="true"></div>
+
+      <!-- Enter invitation CTA -->
+      <div class="video-cta-wrap">
+        <button type="button" id="enterInvitationBtn" class="enter-btn">
+          <span class="enter-btn-text">ادخل للدعوة</span>
+          <svg class="enter-btn-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: invitation2 ==================== -->
+  <main id="invitation2" class="screen screen-inv2" aria-label="تفاصيل دعوة الزفاف" hidden>
+    <div class="inv2-canvas">
+      <!-- Top Right Botanical Branch -->
+      <div class="inv2-floral inv2-floral-right" aria-hidden="true">
+        <img src="assets/composed/floral-right.png" alt="" draggable="false" />
+      </div>
+
+      <!-- Header & Families Section -->
+      <header class="inv2-header reveal">
+        <p class="inv2-intro-line">بكل معاني الحب والود</p>
+        <h1 class="inv2-honor-title">تتشــرف</h1>
+
+        <div class="inv2-families">
+          <div class="inv2-family-block">
+            <p class="inv2-family-label">عائلة السيد/</p>
+            <p class="inv2-family-name">رياض محمد غزال</p>
+          </div>
+          <div class="inv2-family-block">
+            <p class="inv2-family-label">وعائلة السيد/</p>
+            <p class="inv2-family-name">نبيل رأفت قروط</p>
+          </div>
+        </div>
+
+        <p class="inv2-invite-line">بدعوتكم لحضور حفل نجليهما</p>
+
+        <!-- Calligraphy Couple Names: ضياء & دعاء -->
+        <div class="inv2-names-crop">
+          <img
+            src="assets/composed/couple-names.png"
+            alt="ضياء ودعاء"
+            class="inv2-names-img"
+            draggable="false"
+          />
+        </div>
+      </header>
+
+      <!-- Main Details Stack -->
+      <div class="inv2-sections">
+        <!-- Date & Live Countdown Card (floral stem anchored precisely to top-left corner) -->
+        <div class="inv2-date-card-wrap reveal">
+          <div class="inv2-floral-left" aria-hidden="true">
+            <img src="assets/composed/floral-left.png" alt="" draggable="false" />
+          </div>
+          <section class="inv2-date-card" aria-label="موعد الحفل والعد التنازلي">
+          <p class="inv2-inshallah">وذلك بمشيئة الله تعالى</p>
+          <p class="inv2-day">يوم السبت</p>
+          <p class="inv2-date">2 يناير 2027</p>
+
+          <!-- Countdown ordered left-to-right matching Figma: يوم | ساعة | دقيقة | ثانية -->
+          <div class="countdown-grid" dir="ltr" role="timer" aria-live="off">
+            <div class="countdown-box">
+              <span class="countdown-num" id="cdDays">00</span>
+              <span class="countdown-label" dir="rtl">يوم</span>
+            </div>
+            <div class="countdown-box">
+              <span class="countdown-num" id="cdHours">00</span>
+              <span class="countdown-label" dir="rtl">ساعة</span>
+            </div>
+            <div class="countdown-box">
+              <span class="countdown-num" id="cdMinutes">00</span>
+              <span class="countdown-label" dir="rtl">دقيقة</span>
+            </div>
+            <div class="countdown-box">
+              <span class="countdown-num" id="cdSeconds">00</span>
+              <span class="countdown-label" dir="rtl">ثانية</span>
+            </div>
+          </div>
+
+          <p class="inv2-time">الساعة 4:00 مساءً - توقيت غزة - فلسطين</p>
+        </section>
+        </div>
+
+        <!-- Venue Section -->
+        <section class="inv2-venue-section reveal" aria-label="مكان الحفل">
+          <h2 class="inv2-venue-heading">وجهتنا</h2>
+          <div class="inv2-venue-card">
+            <img
+              src="assets/inv2/8028df4a5804ed7d.png"
+              alt="قاعة هيات - فندق سيتي ستار"
+              class="inv2-venue-img"
+              draggable="false"
+            />
+            <div class="inv2-venue-overlay" aria-hidden="true"></div>
+            <div class="inv2-venue-text">
+              <p class="inv2-hotel-name">فندق سيتي ستار</p>
+              <p class="inv2-hall-name">قاعة هيات</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notice Card & Footer Blessing -->
+        <footer class="inv2-footer-stack reveal">
+          <div class="inv2-notice-card">
+            <p class="inv2-notice-title">بكل محبة</p>
+            <p class="inv2-notice-body">يُرجى عدم استخدام الجوال للتصوير أثناء الحفل</p>
+          </div>
+
+          <div class="inv2-blessing">
+            <p class="inv2-blessing-top">بحضوركم تكتمل فرحتنا</p>
+            <p class="inv2-blessing-bottom">دامت دياركم عامرة بالأفراح والمسرات</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
